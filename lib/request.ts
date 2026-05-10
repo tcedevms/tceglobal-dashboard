@@ -4,7 +4,8 @@ import { GetAnnualBudgetParams, GetMonthlyDepartmentDataParams ,GetTransactionPa
 // Configuration des URLs via variables d'environnement
 const API_MAIN_URL = process.env.NEXT_PUBLIC_API_MAIN_URL || '';
 const API_MAIN_PORT = process.env.NEXT_PUBLIC_API_MAIN_PORT || '';
-const API_SUIVI_URL ="https://f360-beta.saniconservices.com"
+const API_SUIVI_URL = process.env.NEXT_PUBLIC_API_SUIVI_URL || '';
+const API_SUIVI_PORT = process.env.NEXT_PUBLIC_API_SUIVI_PORT || '';
 const API_POWERVIZ_URL = process.env.NEXT_PUBLIC_API_POWERVIZ_URL || '';
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || '';
 
@@ -30,8 +31,8 @@ const getSuiviApiUrlWithYear = (path: string): string => {
     if (selectedYear === '2024') {
         return `${TEST_API_SUIVI_URL}${path}`;
     }
-  
-    return `${API_SUIVI_URL}${path}`;
+    const port = API_SUIVI_PORT ? `:${API_SUIVI_PORT}` : '';
+    return  `${API_SUIVI_URL}${port}${path}`;
 };
 
 // Fonction utilitaire pour construire l'URL de l'API principale avec gestion de l'année (2024 = test)
