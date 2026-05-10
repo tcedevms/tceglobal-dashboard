@@ -1,0 +1,472 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+:root {
+  --background: #f7f8f9;
+  --foreground: #2A2E34;
+}
+
+.dark {
+  --background: #111827;
+  --foreground: #f3f4f6;
+}
+
+body {
+  color: var(--foreground);
+  background-color: var(--background);
+  font-family: "Poppins", sans-serif;
+  min-height: 100vh;
+}
+
+/* iOS-style Liquid Glass Effects */
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.liquid-glass:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.45);
+  transform: translateY(-2px);
+}
+
+.liquid-glass-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  border-radius: 20px;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 
+    0 8px 32px 0 rgba(31, 38, 135, 0.37),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.3);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.liquid-glass-card:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 
+    0 16px 48px 0 rgba(31, 38, 135, 0.5),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.4);
+  transform: translateY(-4px) scale(1.01);
+}
+
+.liquid-glass-button {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 
+    0 4px 16px 0 rgba(31, 38, 135, 0.3),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.4);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.liquid-glass-button:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 
+    0 8px 24px 0 rgba(31, 38, 135, 0.4),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.5);
+  transform: scale(1.05);
+}
+
+.liquid-glass-button:active {
+  transform: scale(0.98);
+  box-shadow: 
+    0 2px 8px 0 rgba(31, 38, 135, 0.3),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.3);
+}
+
+.liquid-glass-input {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  box-shadow: inset 0 2px 8px 0 rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.liquid-glass-input:focus {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 
+    inset 0 2px 8px 0 rgba(0, 0, 0, 0.1),
+    0 0 0 3px rgba(99, 102, 241, 0.2);
+  outline: none;
+}
+
+.liquid-glass-modal {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(32px) saturate(200%);
+  -webkit-backdrop-filter: blur(32px) saturate(200%);
+  border-radius: 24px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 
+    0 24px 64px 0 rgba(31, 38, 135, 0.5),
+    inset 0 2px 0 0 rgba(255, 255, 255, 0.4);
+}
+
+/* Frosted Glass Divider */
+.glass-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+/* Shimmer Effect */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.liquid-glass-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-glass-shimmer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 3s infinite;
+  pointer-events: none;
+}
+
+
+.custom-placeholder::placeholder {
+  font-size: 12px;
+  /* Changez cette valeur selon vos besoins */
+  outline: none;
+}
+
+.validated-animation {
+  background-color: #d4edda !important;
+  /* Vert clair */
+  transition: background-color 0.5s ease-out;
+}
+
+@keyframes quick-blink {
+
+  0%,
+  50% {
+    opacity: 1;
+    /* Visible */
+  }
+
+  25%,
+  75% {
+    opacity: 0;
+    /* Invisible */
+  }
+}
+
+@keyframes quick-blink {
+
+  0%,
+  50% {
+    opacity: 1;
+  }
+
+  25%,
+  75% {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-border {
+
+  0%,
+  50% {
+    border-color: transparent;
+  }
+
+  25%,
+  75% {
+    border-color: inherit;
+  }
+}
+
+.custom-hauteur {
+  z-index: 1000;
+}
+
+.noOutline {
+  outline: none !important;
+
+}
+
+.noutline:focus {
+  outline: none !important;
+}
+
+/* Couleur pour les activités principales */
+.main-task {
+  background-color: #ff6347 !important;
+  /* Rouge pour l'activité principale */
+}
+
+/* Couleur pour les sous-activités */
+.sub-task {
+  background-color: #32cd32 !important;
+  /* Vert pour les sous-activités */
+}
+
+.task-passed .gantt_task_bar {
+  background-color: green !important;
+}
+
+.task-future .gantt_task_bar {
+  background-color: blue !important;
+}
+
+.task-ongoing .gantt_task_bar {
+  background-color: violet !important;
+}
+
+
+.task-passed {
+  background-color: #4CAF50 !important;
+  /* Green for completed tasks */
+  border-color: #45a049 !important;
+}
+
+.task-ongoing {
+  background-color: #2196F3 !important;
+  /* Blue for ongoing tasks */
+  border-color: #1e88e5 !important;
+}
+
+.task-future {
+  background-color: #9C27B0 !important;
+  /* Purple for future tasks */
+  border-color: #8e24aa !important;
+}
+
+/* Ensure text is readable on colored backgrounds */
+.task-passed .gantt_task_content,
+.task-ongoing .gantt_task_content,
+.task-future .gantt_task_content {
+  color: white !important;
+}
+
+.uniform-height {
+  height: 40px;
+  /* Ou ajustez en fonction de vos besoins */
+  line-height: 1.5;
+  /* Assurez-vous que le texte est bien centré */
+  display: flex;
+  /* Pour aligner le contenu verticalement */
+  width: 100% !important;
+
+}
+
+/* Gantt Task Styling */
+.activity-main {
+  background-color: #4caf50;
+  /* Couleur pour les activités principales */
+  border-color: #388e3c;
+}
+
+.activity-sub {
+  background-color: #2196f3;
+  /* Couleur pour les sous-activités */
+  border-color: #1976d2;
+}
+
+/* Task state modifiers */
+.task-passed {
+  opacity: 0.6;
+}
+
+.task-future {
+  border-style: dashed;
+}
+
+.task-ongoing {
+  font-weight: bold;
+}
+
+.gantt-task-termines {
+  background-color: green !important;
+  /* Vert pour les activités terminées */
+}
+
+.gantt-task-en-attente {
+  background-color: violet !important;
+  /* Violet pour les activités en attente */
+}
+
+.gantt-task-en-cours {
+  background-color: blue !important;
+  /* Bleu pour les activités en cours */
+}
+
+/* .gantt_cell .gantt_cell_tree {
+  color: green;
+
+
+
+}
+
+.gantt_cell .gantt_tree_content {
+  color: red !important;
+} */
+/* .gantt_grid_scale,
+.gantt_task_scale,
+.gantt_task_vscroll {
+  background-color: red !important;
+} */
+
+/* .gantt_row {
+  background-color: black !important;
+} */
+
+/* .gantt_row.odd {
+  background-color: green !important;
+} */
+/* .gantt_row.gantt_row_project {
+  background-color: #8e24aa !important;
+  font-weight: bold;
+} */
+
+
+
+/* .gantt_tree_indent{
+  background-color: red !important;
+
+} */
+[data-task-id*="-"] {
+  color: #007eba !important;
+}
+
+/* Dark mode custom styling */
+.swal2-popup.custom-popup {
+  background-color: #333 !important;
+  color: #fff !important;
+  border-radius: 8px;
+}
+
+.swal2-title.custom-title {
+  font-size: 1.5em;
+}
+
+.swal2-content {
+  color: #bbb;
+  /* Default content styling */
+}
+
+/* Exemple de styles CSS */
+.task-completed .gantt_task_content {
+  background-color: green;
+  /* Couleur pour les tâches terminées */
+}
+
+.task-ongoing .gantt_task_content {
+  background-color: #0000ff;
+  /* Couleur pour les tâches en cours */
+}
+
+.task-passed .gantt_task_content {
+  background-color: #FF0000;
+  /* Couleur pour les tâches dépassées */
+}
+
+.task-future .gantt_task_content {
+  background-color: #800080;
+  /* Couleur pour les tâches futures */
+}
+
+.task-default .gantt_task_content {
+  background-color: blue;
+  /* Couleur par défaut */
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+.speed-chart-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  background-color: #f8f9fa;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.speedometer-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.speedometer-icon {
+  font-size: 24px;
+  color: #4a6baf;
+  margin-right: 10px;
+}
+
+.speedometer-header h3 {
+  margin: 0;
+  color: #333;
+  font-size: 1.2rem;
+}
+
+.glass-card {
+  @apply backdrop-blur-lg bg-white/10 rounded-xl border border-white/20 shadow-xl transition-all duration-300;
+}
+
+.glass-card:hover {
+  @apply shadow-cyan-500/10;
+}
+
+.glass-stat {
+  @apply backdrop-blur-sm bg-white/5 rounded-lg p-3 border border-white/10;
+}
+
+.stat-label {
+  @apply text-sm text-indigo-200 flex items-center gap-2;
+}
+
+.stat-value {
+  @apply text-xl font-semibold text-white mt-1;
+}
+
+.glass-button {
+  @apply px-4 py-2 bg-blue-500/90 hover:bg-blue-600/90 transition-colors text-white rounded-lg shadow-lg flex items-center gap-2;
+}
